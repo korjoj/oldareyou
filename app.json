@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "몇 살이야",
+    "slug": "how_old_are_you",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.korjoj.oldareyou"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FF6B57",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.korjoj.oldareyou"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ],
+    "experiments": {
+      "baseUrl": "/oldareyou"
+    }
+  }
+}

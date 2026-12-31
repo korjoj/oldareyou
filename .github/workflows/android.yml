@@ -1,0 +1,40 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_NO_TELEMETRY: 1
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npx expo prebuild --platform android --no-install
+      - run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+        working-directory: android
+      - name: 릴리스에 APK 올리기
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk oldareyou.apk
+          gh release view android || gh release create android --title "안드로이드 APK" --notes "휴대폰에서 oldareyou.apk를 받아 설치하세요."
+          gh release upload android oldareyou.apk --clobber
