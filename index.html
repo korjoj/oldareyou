@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>몇 살이야</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="몇 살이야" />
+    <link rel="apple-touch-icon" href="/oldareyou/apple-touch-icon.png" />
+    <link rel="manifest" href="/oldareyou/manifest.json" />
+    <style>
+      html, body { height: 100%; }
+      body { margin: 0; overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+      input { outline-color: #2b1b3d; }
+    </style>
+    <script>
+      // 배포된 웹앱에서만 오프라인 저장을 켠다.
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        addEventListener('load', () => navigator.serviceWorker.register('/oldareyou/sw.js'));
+      }
+    </script>
+  <link rel="icon" href="/oldareyou/favicon.ico"/></head>
+  <body>
+    <noscript>이 앱을 쓰려면 JavaScript를 켜 주세요.</noscript>
+    <div id="root"></div>
+  <script src="/oldareyou/_expo/static/js/web/index-9a5e526f3bd9f2e4ae8ade6bfce822c6.js" defer></script>
+</body>
+</html>
